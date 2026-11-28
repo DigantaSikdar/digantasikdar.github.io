@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diganta Sikdar</title>
+<meta name="description" content="Diganta Sikdar — M.S. student in Electrical Engineering at the University of Wyoming working on computer vision and post-training of LLMs and vision–language models.">
+<meta property="og:title" content="Diganta Sikdar">
+<meta property="og:description" content="M.S. student · Computer vision & RL post-training of LLMs/VLMs · University of Wyoming">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23492F24'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23FFC425' text-anchor='middle'%3EDS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, academic, confident — a researcher's homepage, not a sales page.
+   IDEA: a journal title page — serif name, quiet rules, papers as the main exhibit.
+   PICTURE: the profile card, plus a drawn reward-curve figure for the NeurIPS paper.
+   COLOUR and TYPE: University of Wyoming brown #492F24 with gold #FFC425 as the one accent; Source Serif 4 + Inter.
+   LAYOUT: single 920px column, sticky nav, text left / photo right on top, stacked below 720px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#16120f);--soft:light-dark(#f8f6f3,#1f1a16);--ink:light-dark(#1f1a17,#efe9e3);
+  --muted:light-dark(#5e5650,#b5aca4);--faint:light-dark(#8d847c,#8a8079);--rule:light-dark(#e8e3dd,#332b25);
+  --brown:light-dark(#492F24,#e2c9a8);--gold:#FFC425;--link:light-dark(#7a4a1e,#ffd25e);--card:light-dark(#fff,#1c1713);
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px;flex-wrap:wrap}
+.brand{font-size:17px;color:var(--ink);margin-right:auto}.brand b{font-weight:700}.brand:hover{text-decoration:none}
+.links{display:flex;gap:18px;font-size:14px;flex-wrap:wrap}.links a{color:var(--muted);padding:10px 0}.links a:hover{color:var(--brown);text-decoration:none}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:40px;padding:52px 0 16px;align-items:start}
+.about h1{font-family:var(--serif);font-size:clamp(34px,5.5vw,46px);font-weight:400;margin:0 0 4px;line-height:1.1;color:var(--brown)}
+.about h1 b{font-weight:700}
+.tagline{color:var(--muted);font-weight:500;margin:0 0 18px}
+.about p{margin:0 0 14px}
+.photo{width:100%;aspect-ratio:1/1;border-radius:12px;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#492F24 0%,#6b4532 60%,#8a5a3c 100%);box-shadow:0 8px 24px rgba(73,47,36,.22)}
+.photo span{position:absolute;inset:0;display:grid;place-items:center;font:600 64px var(--serif);color:var(--gold)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.meta{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.6}
+.socials{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.socials a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 13px;font-size:14px;border:1px solid var(--rule);border-radius:8px;color:var(--ink);background:var(--card)}
+.socials a:hover{border-color:var(--brown);color:var(--brown);text-decoration:none}
+.socials a.primary{background:#492F24;border-color:#492F24;color:#fff}
+.socials svg{width:15px;height:15px;flex:none}
+.email{font-size:13px;color:var(--faint);margin:6px 0 0}
+
+.affils{display:flex;flex-wrap:wrap;gap:14px 40px;padding:16px 0 4px}
+.affil{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12.5px;flex:none}
+.uw{background:#492F24;color:#FFC425}.buet{background:#8a1538;color:#fff}.wvu{background:#002855;color:#EAAA00}
+.affil .name{font-weight:600;font-size:14.5px;line-height:1.3}.affil .sub{color:var(--muted);font-size:13px;line-height:1.4}
+
+section{padding:30px 0 14px}
+h2{font-family:var(--serif);font-size:26px;font-weight:600;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--rule);color:var(--brown)}
+
+.news{width:100%;border-collapse:collapse}
+.news td{padding:8px 0;vertical-align:top;border-bottom:1px solid var(--soft);font-size:15px}
+.news td.d{width:104px;font-weight:600;font-size:13.5px;color:var(--brown);white-space:nowrap;padding:9px 16px 0 0}
+
+.pub{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;padding:18px 0}
+.pub+.pub{border-top:1px solid var(--soft)}
+.tag{display:block;text-align:center;font-size:12px;font-weight:600;padding:3px 6px;border-radius:5px 5px 0 0}
+.tag.neurips{background:#492F24;color:#FFC425}.tag.ecce{background:#6b6259;color:#fff}
+.thumb{aspect-ratio:16/10;border:1px solid var(--rule);border-top:0;border-radius:0 0 6px 6px;overflow:hidden;background:var(--card);display:grid;place-items:center}
+.thumb svg{width:100%;height:100%;display:block}
+.ttl{font-weight:600;font-size:16.5px;line-height:1.4;margin:0 0 4px}
+.au{font-size:14.5px;color:var(--muted);margin:0 0 3px}.au .me{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+.venue{font-size:14.5px;font-style:italic;color:var(--muted);margin:0}
+.note{font-size:13.5px;font-weight:600;color:#a77800;margin:3px 0 0}:root[data-theme=dark] .note{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .note{color:var(--gold)}}
+.tldr{font-size:14.5px;margin:8px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btns a,.btns button{font:600 12px/1 var(--sans);padding:8px 11px;border:1px solid var(--rule);border-radius:5px;background:var(--card);color:var(--ink);cursor:pointer;min-height:32px}
+.btns a:hover,.btns button:hover{border-color:var(--brown);color:var(--brown);text-decoration:none}
+.btns .web{border-color:var(--brown);color:var(--brown)}
+pre.bib{display:none;margin:10px 0 0;padding:12px 14px;background:var(--soft);border:1px solid var(--rule);border-radius:6px;font:12.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+pre.bib.open{display:block}
+
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:2px 16px;padding:16px 0}
+.item+.item{border-top:1px solid var(--soft)}
+.item .logo{grid-row:span 2}
+.org{font-weight:600}.pos{color:var(--brown);font-size:14.5px}
+.when{color:var(--muted);font-size:14px;text-align:right;white-space:nowrap}.where{color:var(--faint);font-size:13.5px;text-align:right}
+.item ul{grid-column:2/-1;margin:8px 0 0;padding-left:18px;font-size:15px}.item li{margin:4px 0}
+
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;background:var(--card)}
+.card h3{font-size:15.5px;margin:0 0 2px}.card .lab{font-size:13px;color:var(--faint);margin:0 0 6px}.card p{font-size:14.5px;margin:0}
+
+.awards{list-style:none;margin:0;padding:0}.awards li{padding:9px 0;font-size:15px;border-bottom:1px solid var(--soft)}
+.skills{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px 20px;font-size:15px;margin:0}
+.skills dt{font-weight:600}.skills dd{margin:0;color:var(--muted)}
+
+.footer{margin-top:40px;background:var(--soft);border-top:1px solid var(--rule);color:var(--faint);font-size:13px}
+.footer .wrap{padding:18px 20px 22px;text-align:center}
+
+@media(max-width:720px){
+  .about{grid-template-columns:1fr;gap:20px;padding-top:32px}
+  .pcard{order:-1;display:flex;gap:16px;align-items:center}.photo{width:96px;flex:none}.photo span{font-size:32px}.meta{margin-top:0}
+  .pub{grid-template-columns:1fr;gap:10px}.pub>div:first-child{max-width:300px}
+  .proj{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .news tr{display:block;padding:6px 0;border-bottom:1px solid var(--soft)}.news td{display:block;border:0;padding:0}
+  .item{grid-template-columns:46px minmax(0,1fr)}.item .when,.item .where{grid-column:2;text-align:left}.item .logo{grid-row:span 4}
+  .skills{grid-template-columns:1fr;gap:2px}.skills dd{margin-bottom:10px}
+  .links{gap:14px;font-size:13px}.brand{width:100%;padding-top:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#"><b>Diganta</b> Sikdar</a>
+  <div class="links">
+    <a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+    <a href="Diganta_Sikdar_CV.pdf">CV</a>
+  </div>
+</div></nav>
+
+<main class="wrap">
+
+<div class="about">
+  <div>
+    <h1><b>Diganta</b> Sikdar</h1>
+    <p class="tagline">M.S. Student, Electrical Engineering @ University of Wyoming</p>
+    <p>I am a first-year M.S. student in Electrical Engineering at the <a href="https://www.uwyo.edu/">University of Wyoming</a>, advised by <a href="https://vinit-katariya.github.io/">Dr. Vinit Katariya</a>, where I also work as a Graduate Teaching Assistant. I received my B.Sc. in Electrical and Electronic Engineering from <a href="https://www.buet.ac.bd/">BUET</a>.</p>
+    <p>My research focuses on <strong>computer vision and the post-training of large language and vision–language models</strong>. I am especially interested in reinforcement learning from internal and verifiable feedback: designing rewards that improve reasoning without collapsing, and keeping unsupervised RL stable. Before this, I worked on domain adaptation under sensor drift and on medical image segmentation.</p>
+    <p>I am looking for <strong>research or applied-science internships for Summer 2027</strong>. Feel free to reach out by email.</p>
+    <div class="socials">
+      <a class="primary" href="Diganta_Sikdar_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>CV</a>
+      <a href="mailto:digantasikdar002@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Email</a>
+      <a href="https://scholar.google.com/citations?user=vdw9YOoAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.2V16c0 1.7 3 3.5 6.8 3.5s6.8-1.8 6.8-3.5v-3.8L12 16l-6.8-3.8z"/></svg>Google Scholar</a>
+      <!-- Add your links: replace USERNAME and remove the comment markers
+      <a href="https://github.com/USERNAME">GitHub</a>
+      <a href="https://www.linkedin.com/in/USERNAME">LinkedIn</a>
+      -->
+    </div>
+    <p class="email">digantasikdar002@gmail.com</p>
+  </div>
+  <div class="pcard">
+    <!-- Put a square photo named profile.jpg next to this file; the initials show until then -->
+    <div class="photo"><span>DS</span><img src="profile.jpg" alt="Diganta Sikdar" onerror="this.remove()"></div>
+    <div class="meta">Laramie, WY<br>Computer vision · VLMs<br>RL post-training of LLMs</div>
+  </div>
+</div>
+
+<div class="affils">
+  <div class="affil"><div class="logo uw">UW</div><div><div class="name">University of Wyoming</div><div class="sub">M.S., Electrical Engineering<br>2026 – Present</div></div></div>
+  <div class="affil"><div class="logo buet">BUET</div><div><div class="name">BUET</div><div class="sub">B.Sc., Electrical &amp; Electronic Eng.<br>2019 – 2025</div></div></div>
+</div>
+
+<section id="news">
+  <h2>News</h2>
+  <table class="news">
+    <tr><td class="d">Sep 2026</td><td>Our paper <a href="https://shourovj.github.io/projects-sites/unsupervised-rl/">Two is Better than One: collapse-free multi-reward RLIF</a> was accepted to the <strong>NeurIPS 2026</strong> Main Track.</td></tr>
+    <tr><td class="d">Aug 2026</td><td>Started my M.S. in Electrical Engineering at the University of Wyoming with Dr. Vinit Katariya, and began as a Graduate Teaching Assistant.</td></tr>
+    <tr><td class="d">May 2026</td><td>Our multi-reward RLIF preprint is on <a href="https://arxiv.org/abs/2605.22620">arXiv</a>.</td></tr>
+    <tr><td class="d">2025</td><td>Graduated with a B.Sc. in Electrical and Electronic Engineering from BUET.</td></tr>
+    <tr><td class="d">2025</td><td>Two papers presented at <strong>ECCE 2025</strong>: skin cancer semantic segmentation and a low-cost gesture-controlled wheelchair.</td></tr>
+  </table>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <div id="pubs"></div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="item">
+    <div class="logo uw">UW</div>
+    <div><div class="org">University of Wyoming</div><div class="pos">Graduate Researcher · Advisor: Dr. Vinit Katariya</div></div>
+    <div><div class="when">Aug 2026 – Present</div><div class="where">Laramie, WY</div></div>
+    <ul><li>Research on computer vision and post-training of vision–language models for visual reasoning.</li>
+        <li>Graduate Teaching Assistant, Department of Electrical Engineering &amp; Computer Science.</li></ul>
+  </div>
+  <div class="item">
+    <div class="logo wvu">WVU</div>
+    <div><div class="org">Machine Intelligence Lab, West Virginia University (remote)</div><div class="pos">Research Collaborator · Dr. Prashnna K. Gyawali &amp; Dr. Binod Bhattarai</div></div>
+    <div><div class="when">2025 – 2026</div><div class="where">Remote</div></div>
+    <ul><li>Co-developed a collapse-free multi-reward RLIF framework that pairs an answer-level cluster-voting reward with a completion-level self-certainty reward, combined through GDPO normalization.</li>
+        <li>Added KL-Cov regularization on entropy-collapsing tokens. The method retains 89–99% of peak accuracy after 340 steps on Qwen2.5-1.5B/3B, where single-reward RLIF collapses (NeurIPS 2026).</li></ul>
+  </div>
+  <div class="item">
+    <div class="logo buet">BUET</div>
+    <div><div class="org">Bangladesh University of Engineering and Technology</div><div class="pos">Undergraduate Thesis · Advisor: Dr. Md. Kamrul Hasan</div></div>
+    <div><div class="when">2025</div><div class="where">Dhaka, Bangladesh</div></div>
+    <ul><li>Built an e-nose for formalin detection in fish and curated a VOC dataset that simulates sensor drift as a domain shift.</li>
+        <li>Evaluated DANN and self-training domain adaptation and designed a drift-robust classifier.</li></ul>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Selected Projects</h2>
+  <div class="proj">
+    <div class="card"><h3>Skin lesion segmentation</h3><p class="lab">BUET AIML Lab · ECCE 2025</p><p>Polar transformation of dermoscopy images to simplify elliptical boundaries, followed by a CNN–Transformer hybrid (TransUNet) on ISIC-2018.</p></div>
+    <div class="card"><h3>Breast cancer detection</h3><p class="lab">BUET DSP Lab</p><p>ResNet-50 and VGG-19 classifiers on mammographic DICOM images, with SMOTE, focal loss and weighted loss for class imbalance.</p></div>
+    <div class="card"><h3>Gesture-controlled wheelchair</h3><p class="lab">BUET Control Lab · ECCE 2025</p><p>Low-cost wheelchair driven by hand gestures from an ADXL335 accelerometer and Arduino motor control.</p></div>
+    <div class="card"><h3>IoT health monitor</h3><p class="lab">BUET Microprocessor Lab</p><p>Portable multi-sensor device that tracks vital signs in real time and streams them to a cloud server.</p></div>
+  </div>
+</section>
+
+<section id="awards">
+  <h2>Awards &amp; Skills</h2>
+  <ul class="awards">
+    <li>EEE Faculty Dean's List Award and University Merit Scholarship, BUET</li>
+    <li>303rd of 12,000 selected candidates, BUET undergraduate admission test</li>
+    <li>8th place, Dinajpur Regional Chemistry Olympiad · Government Board Scholarships (HSC, SSC, JSC)</li>
+  </ul>
+  <dl class="skills" style="margin-top:18px">
+    <dt>ML research</dt><dd>RL post-training (GRPO, GDPO, RLIF/RLVR, KL-Cov), domain adaptation, semantic segmentation, medical image classification</dd>
+    <dt>Languages &amp; tools</dt><dd>Python, PyTorch, TensorFlow, C/C++, MATLAB, LaTeX</dd>
+    <dt>Hardware</dt><dd>Microcontrollers, IoT sensors, PSpice, Proteus, Eagle</dd>
+  </dl>
+</section>
+
+</main>
+
+<footer class="footer"><div class="wrap">© 2026 Diganta Sikdar · Last updated November 2026</div></footer>
+
+<script>
+{
+/* ===== PUBLICATIONS — copy an entry to add a paper ===== */
+const ME = "Diganta Sikdar";
+const PUBS = [
+  { title: "Two is Better than One: A Collapse-free Multi-Reward RLIF Training Framework",
+    authors: ["Shourov Joarder", "Diganta Sikdar", "Ahsan Habib Akash", "Binod Bhattarai", "Prashnna K. Gyawali"],
+    venue: "Advances in Neural Information Processing Systems (NeurIPS), Main Track, 2026",
+    label: "NeurIPS 2026", cls: "neurips", note: "Poster", fig: "rlif",
+    tldr: "Pairs two complementary intrinsic rewards (cluster voting and self-certainty) with GDPO normalization and KL-Cov regularization, keeping label-free RL post-training of LLMs stable where single-reward RLIF collapses.",
+    links: [["Website", "https://shourovj.github.io/projects-sites/unsupervised-rl/", "web"], ["arXiv", "https://arxiv.org/abs/2605.22620"], ["OpenReview", "https://openreview.net/forum?id=D8K5QK3kwT"]],
+    bib: "@inproceedings{joarder2026two,\n  title     = {Two is Better than One: A Collapse-free Multi-Reward RLIF Training Framework},\n  author    = {Joarder, Shourov and Sikdar, Diganta and Akash, Ahsan Habib and Bhattarai, Binod and Gyawali, Prashnna},\n  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},\n  year      = {2026}\n}" },
+  { title: "Skin Cancer Semantic Segmentation",
+    authors: ["Anindha Dhar", "Diganta Sikdar", "Y. A. Prodhan", "S. Joarder"],
+    venue: "International Conference on Electrical, Computer and Communication Engineering (ECCE), 2025, pp. 1–4",
+    label: "ECCE 2025", cls: "ecce", fig: "seg",
+    links: [["DOI", "https://doi.org/10.1109/ECCE64574.2025.11013785"]] },
+  { title: "Cost-Friendly Hand Gesture Controlled Wheelchair for Disabled People",
+    authors: ["Anindha Dhar", "Diganta Sikdar", "R. Haque"],
+    venue: "International Conference on Electrical, Computer and Communication Engineering (ECCE), 2025, pp. 1–5",
+    label: "ECCE 2025", cls: "ecce", fig: "chair",
+    links: [["DOI", "https://doi.org/10.1109/ECCE64574.2025.11013978"]] }
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Small drawn thumbnails (replace with an <img> of your paper's figure if you like) */
+const FIGS = {
+  rlif: `<svg viewBox="0 0 320 200" role="img" aria-label="Accuracy over training: multi-reward stays high, single-reward collapses">
+    <rect width="320" height="200" fill="#fbf8f4"/>
+    <g stroke="#e6ddd2">${[40,80,120,160].map(y=>`<line x1="34" x2="304" y1="${y}" y2="${y}"/>`).join("")}</g>
+    <line x1="34" y1="172" x2="304" y2="172" stroke="#9a8f85"/><line x1="34" y1="22" x2="34" y2="172" stroke="#9a8f85"/>
+    <path d="M34 150 C70 90 100 62 140 52 S220 46 304 44" fill="none" stroke="#492F24" stroke-width="3.5"/>
+    <path d="M34 150 C70 92 100 66 140 60 C170 56 185 70 205 110 S250 166 304 168" fill="none" stroke="#d39b00" stroke-width="3" stroke-dasharray="7 5"/>
+    <text x="200" y="36" font-family="Inter,sans-serif" font-size="13" fill="#492F24" font-weight="600">multi-reward</text>
+    <text x="226" y="128" font-family="Inter,sans-serif" font-size="13" fill="#a77800">single reward</text>
+    <text x="150" y="190" font-family="Inter,sans-serif" font-size="11" fill="#7d736a">training steps</text>
+  </svg>`,
+  seg: `<svg viewBox="0 0 320 200" role="img" aria-label="Skin lesion with segmentation outline">
+    <rect width="320" height="200" fill="#f3e6dc"/>
+    <ellipse cx="160" cy="100" rx="78" ry="56" fill="#9b6a4e" opacity=".85"/>
+    <ellipse cx="150" cy="96" rx="46" ry="32" fill="#6e4430"/>
+    <ellipse cx="160" cy="100" rx="84" ry="62" fill="none" stroke="#FFC425" stroke-width="3" stroke-dasharray="8 5"/>
+  </svg>`,
+  chair: `<svg viewBox="0 0 320 200" role="img" aria-label="Wheelchair with hand-gesture sensor">
+    <rect width="320" height="200" fill="#f2f0ed"/>
+    <circle cx="140" cy="140" r="42" fill="none" stroke="#5e5650" stroke-width="6"/><circle cx="140" cy="140" r="5" fill="#5e5650"/>
+    <circle cx="212" cy="168" r="12" fill="none" stroke="#5e5650" stroke-width="5"/>
+    <path d="M118 60 L130 112 L200 112 L212 156" fill="none" stroke="#492F24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M130 112 L130 86 L190 86" fill="none" stroke="#492F24" stroke-width="7" stroke-linecap="round"/>
+    <rect x="236" y="44" width="40" height="26" rx="5" fill="#FFC425"/><path d="M246 84 q10 10 20 0" fill="none" stroke="#a77800" stroke-width="3"/>
+  </svg>`
+};
+
+const pubHTML = p => `
+  <div class="pub">
+    <div><span class="tag ${p.cls}">${esc(p.label)}</span><div class="thumb">${FIGS[p.fig] || ""}</div></div>
+    <div>
+      <p class="ttl">${esc(p.title)}</p>
+      <p class="au">${p.authors.map(a => a === ME ? `<span class="me">${esc(a)}</span>` : esc(a)).join(", ")}</p>
+      <p class="venue">${esc(p.venue)}</p>
+      ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+      ${p.tldr ? `<p class="tldr">${esc(p.tldr)}</p>` : ""}
+      <div class="btns">
+        ${p.links.map(([t, u, c]) => `<a class="${c || ""}" href="${esc(u)}">${esc(t)}</a>`).join("")}
+        ${p.bib ? `<button type="button" class="bib-btn">BibTeX</button>` : ""}
+      </div>
+      ${p.bib ? `<pre class="bib">${esc(p.bib)}</pre>` : ""}
+    </div>
+  </div>`;
+
+const el = document.getElementById("pubs");
+el.innerHTML = PUBS.map(pubHTML).join("");
+el.addEventListener("click", e => {
+  const b = e.target.closest(".bib-btn");
+  if (b) b.closest(".pub").querySelector("pre.bib").classList.toggle("open");
+});
+}
+</script>
+</body>
+</html>
